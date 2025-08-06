@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Employee Directory</h2>
+
+<form method="get" class="mb-3">
+  <select name="dept" onchange="this.form.submit()" class="form-select">
+    <option value="">All Departments</option>
+    {% for d in departments %}
+      <option value="{{ d.name }}" {% if d.name == request.GET.dept %}selected{% endif %}>{{ d.name }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+<table class="table table-striped">
+  <thead><tr><th>Name</th><th>Position</th><th>Department</th><th></th></tr></thead>
+  <tbody>
+    {% for e in employees %}
+    <tr>
+      <td>{{ e.name }}</td>
+      <td>{{ e.position }}</td>
+      <td>{{ e.department }}</td>
+      <td><a href="{% url 'employee-detail' e.pk %}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if user.is_authenticated %}
+<a class="btn btn-primary" href="{% url 'employee-add' %}">Add Employee</a>
+{% endif %}
+{% endblock %}
