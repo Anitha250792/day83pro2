@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-(t^^bo$=1-=h-e8zyq=*(i5apn5o%-0c1$%$s-u&fy$*3v==*l
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['day83pro2.onrender.com']
 
 
 # Application definition
@@ -129,4 +129,5 @@ CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 LOGIN_REDIRECT_URL = '/'
+
 LOGOUT_REDIRECT_URL = '/login/'
